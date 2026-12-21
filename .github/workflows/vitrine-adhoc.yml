@@ -59,12 +59,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          IPA_URL='https://github.com/estrogencat/EeveeIPA/releases/download/1.0.0-beta.16-LG-2026-10-26-11-29-04/EeveeSpotify-9.1.90-ESR-1.0.0-beta.16-LG-patched.ipa'
-          EXPECTED_SHA256='b9e32500c9f31a318ab30124a292c39560f7e088d036957b1e7782b946be6685'
+          IPA_URL='https://github.com/estrogencat/EeveeIPA/releases/download/1.0.0-beta.20-LG-2026-12-07-19-35-04/EeveeSpotify-9.2.2-ESR-1.0.0-beta.20-LG-patched.ipa'
+          EXPECTED_SHA256='06b1bae7d2dd3c03daa294e2f4da3f542c2cc7ff79e07ac8af3977c76f3c6834'
           curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/vitrine-prebuilt.ipa" "$IPA_URL"
           printf '%s  %s\n' "$EXPECTED_SHA256" "$RUNNER_TEMP/vitrine-prebuilt.ipa" | shasum -a 256 --check
           unzip -tqq "$RUNNER_TEMP/vitrine-prebuilt.ipa"
-          echo 'Downloaded pinned Vitrine beta.16 / Spotify 9.1.90 (certificate-patched IPA).'
+          echo 'Downloaded pinned Vitrine beta.20 / Spotify 9.2.2 (certificate-patched IPA).'
 
       - name: Prepare personal app IDs and enumerate nested extensions
         shell: bash
@@ -74,7 +74,7 @@ jobs:
           {
             echo '## Vitrine prebuilt Ad Hoc'
             echo
-            echo 'Source: estrogencat/EeveeIPA, Vitrine 1.0.0-beta.16 (Spotify 9.1.90)'
+            echo 'Source: estrogencat/EeveeIPA, Vitrine 1.0.0-beta.20 (Spotify 9.2.2)'
             echo 'SHA-256 verified against release metadata.'
             echo
             echo 'App identifiers:'

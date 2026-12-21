@@ -13,7 +13,7 @@ concurrency:
 jobs:
   build-and-sign:
     if: github.ref == 'refs/heads/main' && github.repository == 'Soufiane-Fartit/vitrine'
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 50
     env:
       VITRINE_APP_ID: com.soufianefartit.vitrine
